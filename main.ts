@@ -23,6 +23,16 @@ if (chars === 0 || chars > MAX_CHARS) {
 if (/\s/.test(LINE) && LINE.trim() !== LINE) {
   throw new Error("entry line must not have leading or trailing whitespace");
 }
+// Exactly one sentence: a single terminal period, no other sentence-ending
+// punctuation, and no double spaces anywhere in the line.
+if (!/^[^.!?]*\.$/.test(LINE)) {
+  throw new Error(
+    "entry line must be exactly one sentence ending with a single period",
+  );
+}
+if (LINE.includes("  ")) {
+  throw new Error("entry line must not contain double spaces");
+}
 
 const outputPath =
   process.env.OUTPUT_PATH ??
